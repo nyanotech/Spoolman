@@ -329,6 +329,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      - name: Set image name
+        run: echo "GHCR_IMAGE=${GITHUB_REPOSITORY,,}" >> $GITHUB_ENV
+
       - name: Download built image
         uses: actions/download-artifact@v4.1.7
         with:
@@ -385,6 +388,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+
+      - name: Set image name
+        run: echo "GHCR_IMAGE=${GITHUB_REPOSITORY,,}" >> $GITHUB_ENV
 
       - name: Download built image
         uses: actions/download-artifact@v4.1.7
