@@ -417,7 +417,13 @@
 						</button>
 					{/each}
 				</div>
-				<div class="adjust-row">
+				<form
+					class="adjust-row"
+					onsubmit={(e) => {
+						e.preventDefault();
+						applyAdjust();
+					}}
+				>
 					<span class="adj-label">{adjustInfo.fieldLabelKey()}</span>
 					<NumberInput
 						bind:value={adjustVal}
@@ -426,10 +432,10 @@
 						disabled={adjustBusy}
 						width="130px"
 					/>
-					<Button onclick={applyAdjust} disabled={adjustBusy}
+					<Button type="submit" disabled={adjustBusy}
 						>{adjustBusy ? m['inspector.applying']() : m['inspector.apply']()}</Button
 					>
-				</div>
+				</form>
 				{#if adjustError}
 					<span class="adj-error">{adjustError}</span>
 				{:else if adjustInfo.helpKey}
