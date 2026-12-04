@@ -419,6 +419,7 @@
 				</div>
 				<form
 					class="adjust-row"
+					{@attach (form) => form.querySelector('input')?.focus()}
 					onsubmit={(e) => {
 						e.preventDefault();
 						applyAdjust();
